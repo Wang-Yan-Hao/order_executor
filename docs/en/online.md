@@ -96,7 +96,7 @@ Each broker has its own account class. They all implement the same `Account` int
 |---|---|---|
 | Charles Schwab | U.S. stocks | `finlab.online.schwab_account.SchwabAccount` |
 | SinoPac (Shioaji) | Taiwan stocks | `finlab.online.sinopac_account.SinopacAccount` |
-| E.SUN | Taiwan stocks | `finlab.online.esun_account.EsunAccount` (alias of `FugleAccount`) |
+| E.SUN | Taiwan stocks | `finlab.online.esun_account.EsunAccount` (legacy `FugleAccount` name retained for compatibility) |
 | Fubon | Taiwan stocks | `finlab.online.fubon_account.FubonAccount` |
 | Taishin (formerly Masterlink) | Taiwan stocks | `finlab.online.taishin_account.TaishinAccount` (alias of `MasterlinkAccount`) |
 | Pocket | Taiwan stocks | `finlab.online.pocket_account.PocketAccount` |

@@ -92,43 +92,44 @@ print(position)
 
 [▶ YouTube](https://www.youtube.com/watch?v=AAGcIgJAUVY)
 
-1. 照 [config 教學](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/trading/quick-start/)取得 config 設定檔。
-2. 登入[玉山證券 API](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/key/)，取得市場行情 Token。
-3. 安裝套件，設定環境變數並連線：
+1. 照 [config 教學](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/trading/quick-start/)取得 config 設定檔，並確認其中有玉山 API 的 Key、Secret、憑證與帳號設定。
+2. 從[玉山 SDK 下載頁](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/download/download-sdk/)下載符合作業系統與 CPU 架構的交易 SDK 和行情 SDK wheel。兩個都要安裝；例如 Linux x86_64：
 
 ```bash
-pip install esun-trade
+python -m pip install /下載路徑/esun_trade-2.2.0-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl /下載路徑/esun_marketdata-2.2.0-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
 ```
+
+玉山 SDK 不在 PyPI，需安裝官網提供的 wheel。新版行情 SDK 使用 config 登入，不再設定舊版市場行情 API Token。設定環境變數並連線：
 
 ```python
 from finlab.online.esun_account import EsunAccount
 import os
 
 os.environ['ESUN_CONFIG_PATH'] = '玉山證券交易設定檔(config.ini.example)路徑'
-os.environ['ESUN_MARKET_API_KEY'] = '玉山證券的行情API Token'
 os.environ['ESUN_ACCOUNT_PASSWORD'] = '玉山證券的帳號密碼'
 os.environ['ESUN_CERT_PASSWORD'] = '玉山證券的憑證密碼'
 
 acc = EsunAccount()
 ```
 
-<details><summary>舊版 Fugle 環境變數（仍可使用）</summary>
-
-```python
-from finlab.online.fugle_account import FugleAccount
-import os
-
-os.environ['FUGLE_CONFIG_PATH'] = '玉山證券交易設定檔(config.ini.example)路徑'
-os.environ['FUGLE_MARKET_API_KEY'] = '玉山證券的行情API Token'
-os.environ['FUGLE_ACCOUNT_PASSWORD'] = '玉山證券的帳號密碼'
-os.environ['FUGLE_CERT_PASSWORD'] = '玉山證券的憑證密碼'
-
-acc = FugleAccount()
-```
-
-</details>
+舊的 `FUGLE_CONFIG_PATH`、`FUGLE_ACCOUNT_PASSWORD`、`FUGLE_CERT_PASSWORD` 和 `FugleAccount` 匯入路徑仍保留相容性；請移除舊的 `ESUN_MARKET_API_KEY`／`FUGLE_MARKET_API_KEY`，新版行情 SDK 不使用它們。
 
 下單錯誤代碼請見[玉山證券文件](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/trading/reference/error-code/)；若不熟券商 API，可先照[券商教學](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/trading/quick-start/)練習。
+
+玉山行情 SDK 支援即時逐筆成交和五檔串流；註冊 callback 後訂閱股票：
+
+```python
+acc.on_tick(lambda tick: print(tick))
+acc.on_bidask(lambda book: print(book))
+acc.subscribe_ticks(['2330'])
+acc.subscribe_bidask(['2330'])
+
+# 不再需要串流時
+acc.unsubscribe_ticks(['2330'])
+acc.unsubscribe_bidask(['2330'])
+acc.disconnect_realtime()
+```
+
 **永豐證券**
 
 [▶ YouTube](https://www.youtube.com/watch?v=BDsVOI4cZNk)
@@ -475,7 +476,6 @@ from finlab.online.esun_account import EsunAccount
 # 檢查玉山證券環境變數
 required_vars = [
     'ESUN_CONFIG_PATH',
-    'ESUN_MARKET_API_KEY',
     'ESUN_ACCOUNT_PASSWORD',
     'ESUN_CERT_PASSWORD',
 ]

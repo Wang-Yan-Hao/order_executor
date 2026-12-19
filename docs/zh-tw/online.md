@@ -86,7 +86,7 @@ executor.create_orders(view_only=True)  # 只印出委託，不會下單
 | 券商 | 市場 | 帳戶類別 |
 |---|---|---|
 | 永豐（Shioaji） | 台股 | `finlab.online.sinopac_account.SinopacAccount` |
-| 玉山 | 台股 | `finlab.online.esun_account.EsunAccount`（即 `FugleAccount`） |
+| 玉山 | 台股 | `finlab.online.esun_account.EsunAccount`（底層保留 `FugleAccount` 相容名稱） |
 | 富邦 | 台股 | `finlab.online.fubon_account.FubonAccount` |
 | 台新（原元富） | 台股 | `finlab.online.taishin_account.TaishinAccount`（即 `MasterlinkAccount`） |
 | 口袋 | 台股 | `finlab.online.pocket_account.PocketAccount` |

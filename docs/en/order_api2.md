@@ -295,8 +295,13 @@ account = SchwabAccount()
 
 E.SUN Securities, for Taiwan stocks.
 
-1. Follow the [config tutorial](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/trading/quick-start/) to obtain the config file.
-2. Log in to the [E.SUN Securities API](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/key/) to get the market data Token.
+1. Follow the [config tutorial](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/trading/quick-start/) to obtain the config file, and confirm it contains the API key, secret, certificate and account settings.
+2. Download the trading and market-data SDK wheels matching your OS and CPU architecture from the [official E.SUN SDK download page](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/download/download-sdk/), then install both in the active Python environment:
+
+```bash
+python -m pip install /path/to/esun_trade-2.2.0-platform.whl /path/to/esun_marketdata-2.2.0-platform.whl
+```
+
 3. Set the variables and connect:
 
 ```python
@@ -304,28 +309,13 @@ from finlab.online.esun_account import EsunAccount
 import os
 
 os.environ['ESUN_CONFIG_PATH'] = 'path to config.ini.example'
-os.environ['ESUN_MARKET_API_KEY'] = 'E.SUN market API Token'
 os.environ['ESUN_ACCOUNT_PASSWORD'] = 'E.SUN account password'
 os.environ['ESUN_CERT_PASSWORD'] = 'E.SUN certificate password'
 
 account = EsunAccount()
 ```
 
-<details><summary>Legacy Fugle environment variables (still supported)</summary>
-
-```python
-from finlab.online.fugle_account import FugleAccount
-import os
-
-os.environ['FUGLE_CONFIG_PATH'] = 'path to config.ini.example'
-os.environ['FUGLE_MARKET_API_KEY'] = 'market API Token'
-os.environ['FUGLE_ACCOUNT_PASSWORD'] = 'account password'
-os.environ['FUGLE_CERT_PASSWORD'] = 'certificate password'
-
-account = FugleAccount()
-```
-
-</details>
+The legacy `FUGLE_CONFIG_PATH`, `FUGLE_ACCOUNT_PASSWORD`, `FUGLE_CERT_PASSWORD`, and `FugleAccount` import path remain supported for compatibility. The new market-data SDK does not use the legacy market API token.
 
 If you encounter error codes, check the [E.SUN Securities documentation](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/trading/reference/error-code/).
 **SinoPac**

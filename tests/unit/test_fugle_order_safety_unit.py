@@ -79,7 +79,11 @@ def test_get_stocks_without_trade_uses_reference_price(
     account = _account(fugle, None)
     account.market_api_key = "key"
     quote = {"symbol": "2330", **quote}
-    monkeypatch.setattr(fugle.requests, "get", lambda *a, **k: types.SimpleNamespace(json=lambda: quote))
+    monkeypatch.setattr(
+        fugle.requests,
+        "get",
+        lambda *args, **kwargs: types.SimpleNamespace(json=lambda: quote),
+    )
     close = account.get_stocks(["2330"])["2330"].close
     assert close == pytest.approx(expected, nan_ok=True)
 

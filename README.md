@@ -18,14 +18,13 @@ Code written for `finlab.online` keeps working unchanged: `from finlab.online im
 
 | Broker | Module | Realtime |
 |--------|--------|----------|
-| Fugle | `brokers.fugle` | Yes |
+| E.SUN (legacy Fugle import path) | `brokers.esun` | Yes |
 | Sinopac (Shioaji) | `brokers.sinopac` | Yes |
 | Fubon | `brokers.fubon` | Yes |
 | Taishin (formerly Masterlink) | `brokers.taishin` (alias of `brokers.masterlink`) | Yes |
 | Schwab | `brokers.schwab` | No |
 | Binance | `brokers.binance` | No |
 | Pocket | `brokers.pocket` | No |
-| E.SUN | `brokers.esun` | Yes (via Fugle) |
 
 ## Package Structure
 

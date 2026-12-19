@@ -239,7 +239,6 @@ class Account(ABC):
     from finlab.online.esun_account import EsunAccount
     import os
     os.environ['ESUN_CONFIG_PATH'] = '玉山證券交易設定檔(config.ini.example)路徑'
-    os.environ['ESUN_MARKET_API_KEY'] = '玉山證券的行情API Token'
 
     acc = EsunAccount()
     ```
@@ -280,7 +279,7 @@ class Account(ABC):
 
             force (bool): 是否用最差之價格（長跌停）強制成交? 當成交量足夠時，可以比較快成交，然而當成交量低時，容易有大的滑價
 
-            wait_for_best_price (bool): 是否用最佳之價格（長跌停），無限時間等待？當今天要出場時，可以開啟等漲停價來購買，當今天要買入時，可以掛跌停價等待買入時機。
+            wait_for_best_price  (bool): 是否用最佳之價格（長跌停），無限時間等待？當今天要出場時，可以開啟等漲停價來購買，當今天要買入時，可以掛跌停價等待買入時機。
 
         Returns:
             (str): order id 券商提供的委託單編號

@@ -286,7 +286,6 @@ class FugleAccount(TWStockAccount, RealtimeProvider):
                     "pct_change",
                     "pctChange",
                 )
-
                 rows: list[dict[str, Any]] = []
                 offset = 0
                 limit = 500

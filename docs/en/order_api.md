@@ -107,43 +107,41 @@ acc = SchwabAccount()
 
 E.SUN Securities, for Taiwan stocks.
 
-1. Follow the [config tutorial](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/trading/quick-start/) to obtain the config file.
-2. Log in to the [E.SUN Securities API](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/key/) to get the market data Token.
-3. Install the package, set the variables and connect:
+1. Follow the [config tutorial](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/trading/quick-start/) to obtain the config file, and confirm it contains the API key, secret, certificate and account settings.
+2. Download both the trading and market-data SDK wheels matching your OS and CPU architecture from the [official E.SUN SDK download page](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/download/download-sdk/). Install both in the active Python environment; for Linux x86_64:
 
 ```bash
-pip install esun-trade
+python -m pip install /path/to/esun_trade-2.2.0-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl /path/to/esun_marketdata-2.2.0-cp37-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
 ```
+
+The E.SUN SDKs are not published on PyPI. The current market-data SDK authenticates through the config file, not the legacy market-data API token. Set the environment variables and connect:
 
 ```python
 from finlab.online.esun_account import EsunAccount
 import os
 
 os.environ['ESUN_CONFIG_PATH'] = 'path to config.ini.example'
-os.environ['ESUN_MARKET_API_KEY'] = 'E.SUN market API Token'
 os.environ['ESUN_ACCOUNT_PASSWORD'] = 'E.SUN account password'
 os.environ['ESUN_CERT_PASSWORD'] = 'E.SUN certificate password'
 
 acc = EsunAccount()
 ```
 
-<details><summary>Legacy Fugle environment variables (still supported)</summary>
+For error codes, see the [E.SUN Securities documentation](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/trading/reference/error-code/). If you are new to the broker API, practice with the [broker's tutorial](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/trading/quick-start/) first.
+
+The legacy `FUGLE_CONFIG_PATH`, `FUGLE_ACCOUNT_PASSWORD`, `FUGLE_CERT_PASSWORD`, and `FugleAccount` import path remain supported for compatibility. Remove `ESUN_MARKET_API_KEY` and `FUGLE_MARKET_API_KEY`; the new market-data SDK does not use them.
+
+The E.SUN market-data SDK supports live trade and five-level order-book streams. Register callbacks before subscribing:
 
 ```python
-from finlab.online.fugle_account import FugleAccount
-import os
-
-os.environ['FUGLE_CONFIG_PATH'] = 'path to config.ini.example'
-os.environ['FUGLE_MARKET_API_KEY'] = 'market API Token'
-os.environ['FUGLE_ACCOUNT_PASSWORD'] = 'account password'
-os.environ['FUGLE_CERT_PASSWORD'] = 'certificate password'
-
-acc = FugleAccount()
+acc.on_tick(lambda tick: print(tick))
+acc.on_bidask(lambda book: print(book))
+acc.subscribe_ticks(["2330"])
+acc.subscribe_bidask(["2330"])
+acc.unsubscribe_ticks(["2330"])
+acc.unsubscribe_bidask(["2330"])
+acc.disconnect_realtime()
 ```
-
-</details>
-
-For error codes, see the [E.SUN Securities documentation](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/trading/reference/error-code/). If you are new to the broker API, practice with the [broker's tutorial](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/trading/quick-start/) first.
 **SinoPac**
 
 SinoPac Securities, for Taiwan stocks.
@@ -405,7 +403,6 @@ from finlab.online.esun_account import EsunAccount
 # Check E.SUN Securities environment variables
 required_vars = [
     'ESUN_CONFIG_PATH',
-    'ESUN_MARKET_API_KEY',
     'ESUN_ACCOUNT_PASSWORD',
     'ESUN_CERT_PASSWORD',
 ]

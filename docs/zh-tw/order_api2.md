@@ -291,8 +291,13 @@ pm.to_local()
 
 [▶ YouTube](https://www.youtube.com/watch?v=AAGcIgJAUVY)
 
-1. 照 [config 教學](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/trading/quick-start/)取得 config 設定檔。
-2. 登入[玉山證券 API](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/key/)，取得市場行情 Token。
+1. 照 [config 教學](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/trading/quick-start/)取得 config 設定檔，並確認其中有玉山 API 的 Key、Secret、憑證與帳號設定。
+2. 從[玉山 SDK 下載頁](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/download/download-sdk/)下載符合作業系統與 CPU 架構的交易 SDK 和行情 SDK wheel，並在目前的 Python 環境安裝：
+
+```bash
+python -m pip install /下載路徑/esun_trade-2.2.0-對應平台.whl /下載路徑/esun_marketdata-2.2.0-對應平台.whl
+```
+
 3. 設定環境變數並連線：
 
 ```python
@@ -300,28 +305,13 @@ from finlab.online.esun_account import EsunAccount
 import os
 
 os.environ['ESUN_CONFIG_PATH'] = '玉山證券交易設定檔(config.ini.example)路徑'
-os.environ['ESUN_MARKET_API_KEY'] = '玉山證券的行情API Token'
 os.environ['ESUN_ACCOUNT_PASSWORD'] = '玉山證券的帳號密碼'
 os.environ['ESUN_CERT_PASSWORD'] = '玉山證券的憑證密碼'
 
 account = EsunAccount()
 ```
 
-<details><summary>舊版 Fugle 環境變數（仍可使用）</summary>
-
-```python
-from finlab.online.fugle_account import FugleAccount
-import os
-
-os.environ['FUGLE_CONFIG_PATH'] = '玉山證券交易設定檔(config.ini.example)路徑'
-os.environ['FUGLE_MARKET_API_KEY'] = '玉山證券的行情API Token'
-os.environ['FUGLE_ACCOUNT_PASSWORD'] = '玉山證券的帳號密碼'
-os.environ['FUGLE_CERT_PASSWORD'] = '玉山證券的憑證密碼'
-
-account = FugleAccount()
-```
-
-</details>
+舊的 `FUGLE_CONFIG_PATH`、`FUGLE_ACCOUNT_PASSWORD`、`FUGLE_CERT_PASSWORD` 和 `FugleAccount` 匯入路徑仍保留相容性；新版行情 SDK 不使用舊的市場行情 API Token。
 
 下單出現錯誤代碼時，可以到[玉山證券文件](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/trading/reference/error-code/)查找原因。不熟悉用 FinLab 套件下單的話，建議先照[券商的教學](https://www.esunsec.com.tw/trading-platforms/api-trading/docs/trading/quick-start/)練習；那邊串接成功，FinLab 套件的串接也是如法炮製。
 **永豐證券**

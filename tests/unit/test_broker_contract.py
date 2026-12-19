@@ -184,11 +184,11 @@ def _fugle(monkeypatch: Any) -> Broker:
         get_settlements=list,
     )
     account = _fugle_account(module, sdk)
-    account.market_api_key = "key"
     quote = {
         "symbol": "2330", "closePrice": CLOSE, "openPrice": CLOSE, "highPrice": CLOSE,
         "lowPrice": CLOSE, "lastTrade": {},
     }  # fmt: skip
+    account.market_api_key = "key"
     monkeypatch.setattr(module.requests, "get", lambda *_, **__: NS(json=lambda: quote))
 
     def arm(row: dict[str, Any], **calls: Any) -> str:
